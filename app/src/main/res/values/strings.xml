@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GrayHour</string>
+    <string name="tagline">Less color. Less scrolling. More of your time back.</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_setup">Setup</string>
+
+    <!-- Today screen -->
+    <string name="today_title">TODAY</string>
+    <string name="today_total">Total in listed apps</string>
+    <string name="today_used">used</string>
+    <string name="today_left">left until gray</string>
+    <string name="today_gray_on">GRAY — screen is monochrome</string>
+    <string name="today_gray_off">COLOR — screen is normal</string>
+    <string name="today_no_apps">No apps in your list yet.\nAdd one from the Apps tab.</string>
+    <string name="today_service_off">Watcher is OFF.\nTurn it on in Setup, or tap below.</string>
+    <string name="today_turn_on">Turn watcher ON</string>
+    <string name="today_usage_access_missing">Usage access is missing — the timer cannot read app usage. Grant it in Setup.</string>
+    <string name="min_unit">min</string>
+    <string name="hour_min_format">%1$dh %2$dm</string>
+    <string name="min_format">%1$d min</string>
+    <string name="sec_format">%1$d s</string>
+
+    <!-- Apps screen -->
+    <string name="apps_title">YOUR LIST</string>
+    <string name="apps_subtitle">After 60 minutes in one of these apps today, the screen goes grayscale while you are in it. Leave the app and color comes back.</string>
+    <string name="apps_add">ADD APP</string>
+    <string name="apps_search_hint">Search installed apps…</string>
+    <string name="apps_remove">Remove</string>
+    <string name="apps_empty">List is empty.</string>
+    <string name="apps_already_added">Already in your list</string>
+    <string name="apps_in_list">IN LIST</string>
+
+    <!-- Setup screen -->
+    <string name="setup_title">SETUP</string>
+    <string name="setup_subtitle">Three things, once. Then GrayHour runs on its own.</string>
+
+    <string name="setup_step_usage">1 — Usage access</string>
+    <string name="setup_step_usage_desc">GrayHour reads how long each listed app was in the foreground today. This stays on your phone.</string>
+    <string name="setup_step_usage_btn">Open usage access settings</string>
+
+    <string name="setup_step_adb">2 — One-time ADB grant (grayscale)</string>
+    <string name="setup_step_adb_desc">Android has no per-app grayscale switch. GrayHour toggles the system monochrome setting instead. That setting can only be written by the system — or by an app that got this one-time grant from a computer. No root.</string>
+    <string name="setup_step_adb_cmd">adb shell pm grant dev.arefmtl.grayhour android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="setup_step_adb_copy">Copy command</string>
+    <string name="setup_step_adb_copied">Copied. Paste it in a terminal on your computer while the phone is connected.</string>
+    <string name="setup_step_adb_how">How: 1) On your computer install Android platform-tools (adb). 2) On the phone turn on Developer options → USB debugging. 3) Connect the phone, run the command above. 4) Done — unplug and never repeat it (unless you reinstall the app).</string>
+    <string name="setup_step_adb_test">Test grayscale (5 seconds)</string>
+    <string name="setup_step_adb_test_desc">Turns the screen gray for 5 seconds, then back to color. If nothing happens, the grant is missing.</string>
+    <string name="setup_step_adb_test_missing">The grant is missing — the screen did not change. Run the ADB command above first.</string>
+    <string name="setup_step_adb_test_on">Screen is gray now — wait 5 seconds, it comes back on its own.</string>
+    <string name="setup_step_adb_test_done">Test done. If the screen went gray, the grant works and GrayHour is ready.</string>
+
+    <string name="setup_step_notif">3 — Notifications</string>
+    <string name="setup_step_notif_desc">Android requires a small ongoing notification while the watcher runs.</string>
+    <string name="setup_step_notif_btn">Allow notifications</string>
+
+    <string name="setup_step_battery">Optional — Battery</string>
+    <string name="setup_step_battery_desc">Let GrayHour run in the background without the system killing it.</string>
+    <string name="setup_step_battery_btn">Ignore battery optimization</string>
+
+    <string name="setup_watcher">Watcher</string>
+    <string name="setup_watcher_on">ON — watching your listed apps</string>
+    <string name="setup_watcher_off">OFF</string>
+    <string name="setup_watcher_btn_on">Start watcher</string>
+    <string name="setup_watcher_btn_off">Stop watcher</string>
+
+    <string name="status_done">DONE</string>
+    <string name="status_missing">MISSING</string>
+
+    <!-- Service notification -->
+    <string name="notif_title">GrayHour is watching</string>
+    <string name="notif_text">%1$s — %2$s of 60 min</string>
+
+    <!-- Generic -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+</resources>

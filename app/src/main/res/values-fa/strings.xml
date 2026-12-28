@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GrayHour</string>
+    <string name="tagline">رنگ کمتر. اسکرول کمتر. وقتت مال خودت.</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">امروز</string>
+    <string name="nav_apps">برنامه‌ها</string>
+    <string name="nav_setup">راه‌اندازی</string>
+
+    <!-- Today screen -->
+    <string name="today_title">امروز</string>
+    <string name="today_total">مجموع امروز در برنامه‌های لیست</string>
+    <string name="today_used">استفاده شده</string>
+    <string name="today_left">مانده تا سیاه‌سفید</string>
+    <string name="today_gray_on">سیاه‌سفید — صفحه تک‌رنگ است</string>
+    <string name="today_gray_off">رنگی — صفحه عادی است</string>
+    <string name="today_no_apps">هنوز برنامه‌ای در لیست نیست.\nاز تب «برنامه‌ها» یکی اضافه کن.</string>
+    <string name="today_service_off">نگهبان خاموش است.\nاز «راه‌اندازی» روشنش کن، یا دکمه زیر را بزن.</string>
+    <string name="today_turn_on">روشن کردن نگهبان</string>
+    <string name="today_usage_access_missing">دسترسی به آمار استفاده داده نشده — تایمر نمی‌تواند مصرف برنامه‌ها را بخواند. در «راه‌اندازی» بده.</string>
+    <string name="min_unit">دقیقه</string>
+    <string name="hour_min_format">%1$d ساعت و %2$d دقیقه</string>
+    <string name="min_format">%1$d دقیقه</string>
+    <string name="sec_format">%1$d ثانیه</string>
+
+    <!-- Apps screen -->
+    <string name="apps_title">لیست تو</string>
+    <string name="apps_subtitle">بعد از ۶۰ دقیقه استفاده از هرکدام از این برنامه‌ها در یک روز، تا وقتی داخل همان برنامه‌ای صفحه سیاه‌سفید می‌شود. از برنامه که بیرون بیایی، رنگ برمی‌گردد.</string>
+    <string name="apps_add">افزودن برنامه</string>
+    <string name="apps_search_hint">جستجو در برنامه‌های نصب‌شده…</string>
+    <string name="apps_remove">حذف</string>
+    <string name="apps_empty">لیست خالی است.</string>
+    <string name="apps_already_added">قبلاً در لیست است</string>
+    <string name="apps_in_list">در لیست</string>
+
+    <!-- Setup screen -->
+    <string name="setup_title">راه‌اندازی</string>
+    <string name="setup_subtitle">سه کار، فقط یک بار. بعدش GrayHour خودش کار می‌کند.</string>
+
+    <string name="setup_step_usage">۱ — دسترسی به آمار استفاده</string>
+    <string name="setup_step_usage_desc">GrayHour می‌خواند هر برنامه‌ی لیست امروز چقدر جلوی صفحه بوده است. این اطلاعات از گوشی بیرون نمی‌رود.</string>
+    <string name="setup_step_usage_btn">باز کردن تنظیمات دسترسی به آمار</string>
+
+    <string name="setup_step_adb">۲ — مجوز یک‌باره با ADB (سیاه‌سفید)</string>
+    <string name="setup_step_adb_desc">اندروید کلید سیاه‌سفید برای هر برنامه ندارد. GrayHour به‌جای آن تنظیم تک‌رنگِ کل سیستم را عوض می‌کند. آن تنظیم را فقط سیستم می‌تواند بنویسد — یا برنامه‌ای که این مجوز یک‌باره را از کامپیوتر گرفته باشد. روت لازم نیست.</string>
+    <string name="setup_step_adb_cmd">adb shell pm grant dev.arefmtl.grayhour android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="setup_step_adb_copy">کپی دستور</string>
+    <string name="setup_step_adb_copied">کپی شد. گوشی را به کامپیوتر وصل کن و دستور را در ترمینال بزن.</string>
+    <string name="setup_step_adb_how">چطور: ۱) روی کامپیوتر platform-tools اندروید (adb) را نصب کن. ۲) روی گوشی Developer options را روشن کن و USB debugging را فعال کن. ۳) گوشی را وصل کن و دستور بالا را بزن. ۴) تمام — جدا کن؛ تکرار لازم نیست (مگر برنامه را دوباره نصب کنی).</string>
+    <string name="setup_step_adb_test">تست سیاه‌سفید (۵ ثانیه)</string>
+    <string name="setup_step_adb_test_desc">صفحه را ۵ ثانیه سیاه‌سفید می‌کند، بعد رنگ برمی‌گردد. اگر اتفاقی نیفتاد، یعنی مجوز داده نشده است.</string>
+    <string name="setup_step_adb_test_missing">مجوز داده نشده — صفحه عوض نشد. اول دستور ADB بالا را بزن.</string>
+    <string name="setup_step_adb_test_on">الان صفحه سیاه‌سفید است — ۵ ثانیه صبر کن، خودش برمی‌گردد.</string>
+    <string name="setup_step_adb_test_done">تست تمام شد. اگر صفحه سیاه‌سفید شد، یعنی مجوز درست است و GrayHour آماده است.</string>
+
+    <string name="setup_step_notif">۳ — اعلان‌ها</string>
+    <string name="setup_step_notif_desc">اندروید موقع اجرای نگهبان یک اعلان کوچکِ همیشگی می‌خواهد.</string>
+    <string name="setup_step_notif_btn">اجازه دادن به اعلان‌ها</string>
+
+    <string name="setup_step_battery">اختیاری — باتری</string>
+    <string name="setup_step_battery_desc">بگذار GrayHour در پس‌زمینه کار کند و سیستم نکشدش.</string>
+    <string name="setup_step_battery_btn">نادیده گرفتن بهینه‌سازی باتری</string>
+
+    <string name="setup_watcher">نگهبان</string>
+    <string name="setup_watcher_on">روشن — برنامه‌های لیست زیر نظرند</string>
+    <string name="setup_watcher_off">خاموش</string>
+    <string name="setup_watcher_btn_on">روشن کردن نگهبان</string>
+    <string name="setup_watcher_btn_off">خاموش کردن نگهبان</string>
+
+    <string name="status_done">انجام شد</string>
+    <string name="status_missing">انجام نشده</string>
+
+    <!-- Service notification -->
+    <string name="notif_title">GrayHour زیر نظر دارد</string>
+    <string name="notif_text">%1$s — %2$s از ۶۰ دقیقه</string>
+
+    <!-- Generic -->
+    <string name="cancel">لغو</string>
+    <string name="close">بستن</string>
+</resources>

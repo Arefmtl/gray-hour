@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GrayHour v1 — brutalist, monochrome. Light theme only, by design:
+         the app is about grayscale, so the UI itself is black / white / gray. -->
+    <style name="Theme.GrayHour" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:textColorPrimary">#111111</item>
+        <item name="android:textColorSecondary">#6B6B6B</item>
+        <item name="android:colorAccent">#111111</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
