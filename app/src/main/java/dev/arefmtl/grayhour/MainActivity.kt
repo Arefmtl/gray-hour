@@ -35,11 +35,13 @@ import dev.arefmtl.grayhour.data.UsageTracker
 import dev.arefmtl.grayhour.data.hasUsageAccess
 import dev.arefmtl.grayhour.service.GrayHourService
 import dev.arefmtl.grayhour.ui.AppsScreen
+import dev.arefmtl.grayhour.ui.CalendarScreen
 import dev.arefmtl.grayhour.ui.HomeScreen
 import dev.arefmtl.grayhour.ui.SetupScreen
 import dev.arefmtl.grayhour.ui.theme.BrutalButton
 import dev.arefmtl.grayhour.ui.theme.GrayHourColors
 import dev.arefmtl.grayhour.ui.theme.GrayHourTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +51,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 data class PermissionState(
     val usageAccess: Boolean = false,
@@ -85,6 +89,18 @@ class GrayHourViewModel(application: Application) : AndroidViewModel(application
     private val _grayscaleOn = MutableStateFlow(false)
     val grayscaleOn: StateFlow<Boolean> = _grayscaleOn.asStateFlow()
 
+    // Calendar (v2): totals per day of the shown month, and the tapped day.
+    // Month is 0-based, like Calendar.MONTH. Keys are day-of-month (1..31).
+    private val _monthUsage = MutableStateFlow<Map<Int, Long>>(emptyMap())
+    val monthUsage: StateFlow<Map<Int, Long>> = _monthUsage.asStateFlow()
+
+    // Selected day as (year, month, day), or null when nothing is selected.
+    private val _selectedDate = MutableStateFlow<Triple<Int, Int, Int>?>(null)
+    val selectedDate: StateFlow<Triple<Int, Int, Int>?> = _selectedDate.asStateFlow()
+
+    private val _selectedUsage = MutableStateFlow<Map<String, Long>>(emptyMap())
+    val selectedUsage: StateFlow<Map<String, Long>> = _selectedUsage.asStateFlow()
+
     private val _testMessage = MutableStateFlow<String?>(null)
     val testMessage: StateFlow<String?> = _testMessage.asStateFlow()
 
@@ -111,6 +127,44 @@ class GrayHourViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             _usage.value = tracker.todayUsageMillisFor(monitoredApps.value)
         }
+    }
+
+    /** One-shot foreground time per monitored app for a given date. */
+    fun usageForDate(year: Int, month: Int, day: Int): Map<String, Long> =
+        tracker.usageMillisForDate(monitoredApps.value, year, month, day)
+
+    /** Loads total minutes per day for a whole month (days with no usage omitted). */
+    fun loadMonth(year: Int, month: Int) {
+        viewModelScope.launch {
+            val totals = withContext(Dispatchers.Default) {
+                val cal = Calendar.getInstance()
+                cal.set(year, month, 1)
+                val daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
+                val result = mutableMapOf<Int, Long>()
+                for (day in 1..daysInMonth) {
+                    val total = usageForDate(year, month, day).values.sum()
+                    if (total > 0L) result[day] = total
+                }
+                result
+            }
+            _monthUsage.value = totals
+        }
+    }
+
+    /** Selects a day and loads its per-app usage. */
+    fun selectDay(year: Int, month: Int, day: Int) {
+        _selectedDate.value = Triple(year, month, day)
+        viewModelScope.launch {
+            _selectedUsage.value = withContext(Dispatchers.Default) {
+                usageForDate(year, month, day)
+            }
+        }
+    }
+
+    /** Clears the selected day (e.g. when the shown month changes). */
+    fun clearDaySelection() {
+        _selectedDate.value = null
+        _selectedUsage.value = emptyMap()
     }
 
     fun refreshPermissions() {
@@ -213,11 +267,12 @@ class MainActivity : ComponentActivity() {
 private sealed class Destination(val route: String, val labelRes: Int) {
     object Today : Destination("today", R.string.nav_today)
     object Apps : Destination("apps", R.string.nav_apps)
+    object Calendar : Destination("calendar", R.string.nav_calendar)
     object Setup : Destination("setup", R.string.nav_setup)
 }
 
 private val DESTINATIONS = listOf(
-    Destination.Today, Destination.Apps, Destination.Setup
+    Destination.Today, Destination.Apps, Destination.Calendar, Destination.Setup
 )
 
 @Composable
@@ -232,7 +287,7 @@ private fun MainScreen(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
-            // Custom brutalist bottom bar: three square buttons, black when selected.
+            // Custom brutalist bottom bar: four square buttons, black when selected.
             androidx.compose.foundation.layout.Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -277,6 +332,7 @@ private fun MainScreen(
             ) {
                 composable(Destination.Today.route) { HomeScreen(viewModel) }
                 composable(Destination.Apps.route) { AppsScreen(viewModel) }
+                composable(Destination.Calendar.route) { CalendarScreen(viewModel) }
                 composable(Destination.Setup.route) {
                     SetupScreen(viewModel, onRequestNotifications)
                 }

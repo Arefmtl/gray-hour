@@ -6,6 +6,7 @@
     <!-- Navigation -->
     <string name="nav_today">Today</string>
     <string name="nav_apps">Apps</string>
+    <string name="nav_calendar">Calendar</string>
     <string name="nav_setup">Setup</string>
 
     <!-- Today screen -->
@@ -33,6 +34,14 @@
     <string name="apps_empty">List is empty.</string>
     <string name="apps_already_added">Already in your list</string>
     <string name="apps_in_list">IN LIST</string>
+
+    <!-- Calendar screen -->
+    <string name="calendar_title">CALENDAR</string>
+    <string name="calendar_prev">PREV</string>
+    <string name="calendar_next">NEXT</string>
+    <string name="calendar_total">Total</string>
+    <string name="calendar_no_usage">No usage in listed apps that day.</string>
+    <string name="calendar_tap_hint">Tap a day to see that day\'s usage.</string>
 
     <!-- Setup screen -->
     <string name="setup_title">SETUP</string>

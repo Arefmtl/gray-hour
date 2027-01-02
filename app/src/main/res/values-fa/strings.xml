@@ -6,6 +6,7 @@
     <!-- Navigation -->
     <string name="nav_today">امروز</string>
     <string name="nav_apps">برنامه‌ها</string>
+    <string name="nav_calendar">تقویم</string>
     <string name="nav_setup">راه‌اندازی</string>
 
     <!-- Today screen -->
@@ -33,6 +34,14 @@
     <string name="apps_empty">لیست خالی است.</string>
     <string name="apps_already_added">قبلاً در لیست است</string>
     <string name="apps_in_list">در لیست</string>
+
+    <!-- Calendar screen -->
+    <string name="calendar_title">تقویم</string>
+    <string name="calendar_prev">قبلی</string>
+    <string name="calendar_next">بعدی</string>
+    <string name="calendar_total">مجموع</string>
+    <string name="calendar_no_usage">آن روز در برنامه‌های لیست استفاده‌ای نبود.</string>
+    <string name="calendar_tap_hint">روی یک روز بزن تا مصرف آن روز را ببینی.</string>
 
     <!-- Setup screen -->
     <string name="setup_title">راه‌اندازی</string>

@@ -52,6 +52,34 @@ class UsageTracker(context: Context) {
     }
 
     /**
+     * Foreground time for every package in [packageNames] on a given date.
+     * [month] is 0-based, like [Calendar.MONTH]. Queries the daily bucket
+     * for that date only: from midnight to midnight, capped at now for today.
+     * Future dates return zeros without querying. UsageStatsManager already
+     * keeps daily history, so no local persistence is needed.
+     */
+    fun usageMillisForDate(
+        packageNames: Set<String>,
+        year: Int,
+        month: Int,
+        day: Int
+    ): Map<String, Long> {
+        if (packageNames.isEmpty()) return emptyMap()
+        val startOfDay = Calendar.getInstance().apply {
+            set(year, month, day, 0, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val startOfNextDay = startOfDay + 24L * 60L * 60L * 1000L
+        val end = minOf(System.currentTimeMillis(), startOfNextDay)
+        if (end <= startOfDay) return packageNames.associateWith { 0L }
+        val stats = usageStatsManager.queryUsageStats(
+            UsageStatsManager.INTERVAL_DAILY, startOfDay, end
+        ) ?: return packageNames.associateWith { 0L }
+        val byPackage = stats.associate { it.packageName to it.totalTimeInForeground }
+        return packageNames.associateWith { byPackage[it] ?: 0L }
+    }
+
+    /**
      * The package currently in the foreground, from the last
      * MOVE_TO_FOREGROUND event in the past 60 seconds. Null when unknown
      * (screen off, no events, or no usage access).
